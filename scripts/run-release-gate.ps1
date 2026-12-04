@@ -215,7 +215,7 @@ $DeviceAndroid = Get-Prop "ro.build.version.release"
 $DeviceAbi = Get-Prop "ro.product.cpu.abi"
 $DeviceSocManufacturer = Get-Prop "ro.soc.manufacturer"
 $DeviceSocModel = Get-Prop "ro.soc.model"
-if ($DeviceSdk -lt 31) { Fail "Device SDK $DeviceSdk is below minSdk 31." }
+if ($DeviceSdk -lt 33) { Fail "Device SDK $DeviceSdk is below minSdk 33." }
 if ($DeviceAbi -ne "arm64-v8a") { Fail "Device ABI is $DeviceAbi; Sailens release requires arm64-v8a." }
 
 $script:Report = Join-Path $ReportDir "report.md"

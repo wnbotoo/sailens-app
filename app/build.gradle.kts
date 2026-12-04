@@ -133,9 +133,8 @@ android {
         // both applications remain installable side by side. Manifest placeholders derived from
         // applicationId (FileProvider, WorkManager receiver permission, etc.) follow automatically.
         applicationId = "com.sailens"
-        // Android 12 (API 31). 31 is the floor for Build.SOC_MANUFACTURER/SOC_MODEL used by
-        // DeviceHardwareProfileProvider, and keeps device reach broad for the GPU-only release.
-        minSdk = 31
+        // Android 13 introduces the vibration attributes used for background interruption alerts.
+        minSdk = 33
         targetSdk = 37
         versionCode = appVersionCode
         versionName = appVersionName
