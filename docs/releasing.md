@@ -191,7 +191,7 @@ Until that command runs, the tagged release stays Draft and is not the public do
 
 ## Installing and updating the APK
 
-The release APK targets arm64 Android devices with Android 12 / API 31 or newer.
+The release APK targets arm64 Android devices with Android 13 / API 33 or newer.
 
 Users can download `sailens-VERSION.apk` from the GitHub Release page and install it after allowing
 their browser or file manager to install apps from that source. Developers can install it with:
