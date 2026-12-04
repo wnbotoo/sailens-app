@@ -140,3 +140,10 @@ same app-signing identity so existing GitHub-installed copies can be updated in 
 
 See [`docs/release-policy.md`](docs/release-policy.md) for the versioning/signing/distribution
 contract and [`docs/releasing.md`](docs/releasing.md) for the exact operational release procedure.
+
+## Feedback / 反馈
+
+Use GitHub Issues for app behavior and device compatibility. For a suspected security vulnerability,
+use the private reporting channel. [Report an app issue](https://github.com/wnbotoo/sailens-app/issues/new/choose) · [Security policy](SECURITY.md)
+
+使用问题和机型兼容问题请通过 GitHub 反馈。疑似安全漏洞请使用私密报告入口。 [反馈使用问题](https://github.com/wnbotoo/sailens-app/issues/new/choose) · [安全漏洞报告](SECURITY.md)

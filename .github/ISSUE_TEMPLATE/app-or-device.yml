@@ -1,0 +1,36 @@
+name: App or device issue / 应用或机型问题
+description: Report a problem with Sailens or a device's compatibility with the app.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for problems with app behavior, including missed or incorrect guidance.
+        Keep recordings, raw logs and exact locations local. [Report a security vulnerability privately](https://github.com/wnbotoo/sailens-app/security/advisories/new).
+
+        此表单用于反馈应用使用问题，包括漏报和误报。录像、原始日志和具体地点请留在本地。[私密报告安全漏洞](https://github.com/wnbotoo/sailens-app/security/advisories/new)。
+  - type: input
+    id: app_version
+    attributes:
+      label: Sailens version / Sailens 版本
+      description: Use the version shown in the app or the GitHub Release.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and Android version / 机型与 Android 版本
+      description: Enter the phone model and Android version.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened / 实际现象
+      description: Describe what happened, what you expected, and any safe steps to reproduce it. 请描述实际现象、预期结果和能安全复现的步骤。
+    validations:
+      required: true
+  - type: textarea
+    id: output_setup
+    attributes:
+      label: Prompt and audio setup / 提示和声音设置
+      description: For prompt issues, describe the TalkBack setting, where sound played, and whether you felt a vibration. 若与提示有关，请说明 TalkBack 状态、声音从哪里播放，以及是否感到震动。
