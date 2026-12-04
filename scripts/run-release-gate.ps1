@@ -192,7 +192,9 @@ if (-not $SignerLine) { Fail "Could not read APK signer SHA-256." }
 $ApkCert = Normalize-Sha256 $Matches[1]
 if ($ApkCert -ne $ExpectedCert) { Fail "APK signer does not match the pinned Sailens signing identity." }
 
-$deviceLines = @(Invoke-Captured $script:Adb @("devices")) | Where-Object { $_ -match "^([^\s]+)\s+device$" }
+$deviceLines = @(
+    Invoke-Captured $script:Adb @("devices") | Where-Object { $_ -match "^([^\s]+)\s+device$" }
+)
 if ($env:ANDROID_SERIAL) {
     $script:DeviceSerial = $env:ANDROID_SERIAL
     $state = (Invoke-AdbCaptured @("get-state") | Select-Object -First 1).Trim()
@@ -285,8 +287,8 @@ $startOutput = Invoke-AdbCaptured @("shell", "am", "start", "-W", "-n", $MainAct
 $startOutput | Set-Content -Encoding UTF8 $StartLog
 $startOutput | ForEach-Object { Write-Host $_ }
 Start-Sleep -Seconds 5
-$pid = ((Invoke-AdbCaptured @("shell", "pidof", $PackageName)) -join "").Trim()
-if (-not $pid) { Fail "$PackageName is not running five seconds after launch." }
+$initialAppPid = ((Invoke-AdbCaptured @("shell", "pidof", $PackageName)) -join "").Trim()
+if (-not $initialAppPid) { Fail "$PackageName is not running five seconds after launch." }
 Add-Content $script:Report "- PASS: launcher activity started and process remained alive after initial launch."
 
 Add-ManualPass "The release UI opened without a fatal configuration state; first-run/camera permission handling worked; Guidance could be started."
@@ -297,11 +299,11 @@ Add-ManualPass "Expected haptic output was physically felt for a guidance/failur
 Add-ManualPass "Current same-commit device evidence shows no material performance/backend regression from the accepted baseline."
 Add-ManualPass "The intended public distribution has been checked against current model-provenance terms, including the Cityscapes non-commercial restriction."
 
-$pidAfter = ((Invoke-AdbCaptured @("shell", "pidof", $PackageName)) -join "").Trim()
-if (-not $pidAfter) { Fail "$PackageName is no longer running after the manual session." }
-if ($pidAfter -ne $pid) { Fail "$PackageName process restarted during the gate ($pid -> $pidAfter)." }
+$finalAppPid = ((Invoke-AdbCaptured @("shell", "pidof", $PackageName)) -join "").Trim()
+if (-not $finalAppPid) { Fail "$PackageName is no longer running after the manual session." }
+if ($finalAppPid -ne $initialAppPid) { Fail "$PackageName process restarted during the gate ($initialAppPid -> $finalAppPid)." }
 
-$logcatArgs = Get-AdbArgs @("logcat", "-d", "--pid=$pid", "-v", "threadtime")
+$logcatArgs = Get-AdbArgs @("logcat", "-d", "--pid=$initialAppPid", "-v", "threadtime")
 $logcatOutput = @(& $script:Adb @logcatArgs 2>&1 | ForEach-Object { "$_" })
 $logcatOutput | Set-Content -Encoding UTF8 $Logcat
 $crashArgs = Get-AdbArgs @("logcat", "-d", "-b", "crash", "-v", "threadtime")
