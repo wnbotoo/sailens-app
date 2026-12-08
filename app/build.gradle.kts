@@ -225,6 +225,8 @@ androidComponents {
         variant.hostTests.getValue("UnitTest").enable = true
     }
     onVariants { variant ->
+        // Product launcher artwork overlays the resources mirrored from the reference host.
+        variant.sources.res?.addStaticSourceDirectory("src/distribution/res")
         variant.sources.assets?.addGeneratedSourceDirectory(generateBuildProvenance, GenerateBuildProvenance::outputDir)
     }
 }
