@@ -13,7 +13,7 @@
                 android:endY="102"
                 android:type="linear">
                 <item android:color="#FFFFFFFF" android:offset="0.0" />
-                <item android:color="#FFF1F7F6" android:offset="1.0" />
+                <item android:color="#FFF2F8F9" android:offset="1.0" />
             </gradient>
         </aapt:attr>
     </path>

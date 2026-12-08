@@ -5,29 +5,25 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
-        android:pathData="M49.75,27.65 A22.95,22.95 0 1,0 49.75,73.55 A22.95,22.95 0 1,0 49.75,27.65 Z"
-        android:fillColor="#382DD4BF" />
+        android:pathData="M44.97,44.54 A18.49,18.49 0 1,0 44.97,81.52 A18.49,18.49 0 1,0 44.97,44.54 Z"
+        android:fillColor="#8F14B8A6" />
     <path
-        android:pathData="M58.25,34.45 A22.95,22.95 0 1,0 58.25,80.35 A22.95,22.95 0 1,0 58.25,34.45 Z"
-        android:fillColor="#1F0F766E" />
-    <path
-        android:pathData="M54,31.05 A22.95,22.95 0 1,0 54,76.95 A22.95,22.95 0 1,0 54,31.05 Z"
-        android:strokeColor="#590F766E"
-        android:strokeWidth="2.72" />
-    <path android:pathData="M54,40.83 A13.17,13.17 0 1,0 54,67.17 A13.17,13.17 0 1,0 54,40.83 Z">
+        android:pathData="M52.28,37.23 A18.49,18.49 0 1,0 52.28,74.21 A18.49,18.49 0 1,0 52.28,37.23 Z"
+        android:fillColor="#750EA5E9" />
+    <path android:pathData="M59.59,29.92 A18.49,18.49 0 1,0 59.59,66.9 A18.49,18.49 0 1,0 59.59,29.92 Z">
         <aapt:attr name="android:fillColor">
             <gradient
-                android:startX="40.4"
-                android:startY="40.4"
-                android:endX="67.6"
-                android:endY="67.6"
+                android:startX="41.1"
+                android:startY="29.92"
+                android:endX="78.08"
+                android:endY="66.9"
                 android:type="linear">
-                <item android:color="#FF0F766E" android:offset="0.0" />
-                <item android:color="#FF134E4A" android:offset="1.0" />
+                <item android:color="#FF297C76" android:offset="0.0" />
+                <item android:color="#FF286D68" android:offset="1.0" />
             </gradient>
         </aapt:attr>
     </path>
     <path
-        android:pathData="M49.33,46.1 A3.23,3.23 0 1,0 49.33,52.56 A3.23,3.23 0 1,0 49.33,46.1 Z"
-        android:fillColor="#F0FFFFFF" />
+        android:pathData="M59.59,38.43 A9.98,9.98 0 1,0 59.59,58.39 A9.98,9.98 0 1,0 59.59,38.43 Z"
+        android:fillColor="#F5FFFFFF" />
 </vector>
