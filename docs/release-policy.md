@@ -12,39 +12,24 @@ Sailens product releases use tags in this exact form:
 vMAJOR.MINOR.PATCH
 ```
 
-The first public release is planned as:
+Sailens 1.0.1 is the first stable public release ([release record](https://github.com/wnbotoo/sailens-app/releases/tag/v1.0.1)); v1.0.0 is marked as a prerelease. Release notes and the release manifest identify exactly what shipped.
+
+The release tooling accepts exactly three numeric components. Pre-release and build metadata such as
+`v1.2.3-beta.1`, `v1.2.3-rc.1`, or `v1.2.3+build.5` are not accepted as tags. A GitHub Release's
+prerelease flag is separate from tag syntax.
+
+For the published 1.x product line, follow semantic-versioning expectations: breaking product contract
+changes require a MAJOR increment, backward-compatible features increment MINOR, and
+backward-compatible fixes increment PATCH. The product version does not certify perception accuracy,
+device compatibility, or suitability as a primary mobility aid. Release-specific limitations remain
+in the corresponding operating-envelope documentation.
+
+Examples (illustrative version changes, not a release schedule):
 
 ```text
-v0.1.0
-```
-
-The current release tooling intentionally accepts only three numeric components. Pre-release and
-build metadata such as `v0.1.0-beta.1`, `v0.1.0-rc.1`, or `v0.1.0+build.5` are not part of the
-current contract.
-
-### Meaning of 0.x
-
-`0.x` means Sailens is publicly distributable but the product contract is still evolving.
-
-Before `v1.0.0`:
-
-- `PATCH` releases are for fixes and other changes that are not intended to change the product
-  contract materially.
-- `MINOR` releases may add capabilities and may also contain intentional product/runtime/model
-  contract changes while the product is still stabilizing.
-- `MAJOR` remains `0` until the project is ready to declare a stable `1.0` product contract.
-
-After `v1.0.0`, releases should follow normal semantic-versioning expectations: breaking product
-contract changes require a MAJOR increment, backward-compatible features increment MINOR, and
-backward-compatible fixes increment PATCH.
-
-Examples:
-
-```text
-v0.1.0   first public release
-v0.1.1   fix to the 0.1 line
-v0.2.0   next pre-1.0 product iteration
-v1.0.0   first stable 1.x product contract
+v1.0.2   backward-compatible fix
+v1.1.0   backward-compatible feature
+v2.0.0   breaking product contract change
 ```
 
 ## Android version mapping
@@ -140,7 +125,7 @@ release operation.
 
 ## GitHub release contract
 
-GitHub Releases are the current official distribution channel. Google Play distribution is pending.
+GitHub Releases are the current official distribution channel. Google Play is not currently a public distribution channel; GitHub Releases remain independent of any future Play publication.
 
 A release is deliberately split into two trust boundaries:
 
@@ -200,7 +185,7 @@ validation.
 
 ## Future Google Play distribution
 
-Google Play publishing is currently pending and is not part of the tag workflow.
+Google Play publication has not been enabled for public distribution and is not part of the tag workflow. A future Play launch must meet its applicable account and testing requirements.
 
 When Play distribution is introduced:
 
