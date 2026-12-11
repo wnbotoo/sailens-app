@@ -4,8 +4,7 @@ This document is the operational runbook. The long-lived versioning, signing and
 
 The current official distribution channel is **GitHub Releases**. A release tag produces a signed,
 installable APK in a **Draft Release**; the exact APK is made public only after the physical-device
-gate passes. Google Play publishing is currently **pending** and is deliberately not part of the tag
-workflow.
+gate passes. Google Play is not a public distribution channel and is deliberately not part of the tag workflow. The [public releases](https://github.com/wnbotoo/sailens-app/releases) are the source of truth for available APKs.
 
 ## Signing identity
 
@@ -30,8 +29,7 @@ fingerprint. A mismatch stops the release before any artifact is exposed publicl
 
 ## Signing key and GitHub secrets
 
-The production PKCS12 key has already been created and its public certificate fingerprint is now
-part of the repository contract. **Do not generate a replacement key.** Keep at least one offline
+The production app-signing key is a long-lived identity; its public certificate fingerprint is part of the repository contract. **Do not generate a replacement key.** Keep at least one offline
 backup of `~/.sailens/signing/sailens-app-signing.p12` and store the password separately.
 
 If the GitHub Actions signing secrets ever need to be refreshed, restore/use the pinned PKCS12 and
@@ -120,13 +118,13 @@ will download.
 
 ### 1. Create the tag and Draft Release
 
-From the intended `main` commit:
+From the intended `main` commit, choose a new, unused version under the release policy. The version below is illustrative; use the same chosen tag in every subsequent command.
 
 ```bash
 git switch main
 git pull --ff-only
-git tag -a v1.0.0 -m "Sailens 1.0.0"
-git push origin v1.0.0
+git tag -a v1.2.3 -m "Sailens 1.2.3"
+git push origin v1.2.3
 ```
 
 The `Release` workflow then:
@@ -150,7 +148,7 @@ The workflow intentionally stops while the release is still private/draft.
 On the Windows development machine, with exactly one authorized physical Android device connected:
 
 ```powershell
-.\scripts\run-release-gate.ps1 v1.0.0
+.\scripts\run-release-gate.ps1 v1.2.3
 ```
 
 The gate downloads the Draft assets with `gh` and verifies the tag/manifest/source commit, artifact
@@ -176,15 +174,14 @@ real scene was interpreted safely, so the script requires explicit `PASS` confir
 It also fails on a dead app process, crash-buffer evidence for `com.sailens`, or common
 JNI/native fatal patterns.
 
-This packaging/device gate does **not** replace the broader target-user and Phase A guidance
-validation tracked in Sailens Android.
+This packaging/device gate does **not** establish safe independent mobility, replace validation with intended users, or expand the documented operating conditions. Use the operating-envelope document from the platform revision pinned by the candidate.
 
 ### 3. Publish only after the exact-artifact gate passes
 
 After reviewing and retaining the generated evidence:
 
 ```bash
-gh release edit v1.0.0 --repo wnbotoo/sailens-app --draft=false
+gh release edit v1.2.3 --repo wnbotoo/sailens-app --draft=false
 ```
 
 Until that command runs, the tagged release stays Draft and is not the public download.
@@ -204,12 +201,11 @@ A later GitHub release can update an existing installation in place when it keep
 `applicationId = com.sailens`, uses the same app signing key, and has a compatible higher
 `versionCode`.
 
-## Google Play status: pending
+## Google Play distribution
 
-Do not add Play publishing back to the tag workflow until the new Play developer account and the
-`com.sailens` application identity are ready.
+Keep GitHub Releases independent of Google Play. Public Play distribution is not enabled; any future release must meet the applicable account, testing and application-identity requirements.
 
-When Play distribution resumes:
+When Play distribution is introduced:
 
 1. keep the GitHub app signing key as the cross-channel app signing identity;
 2. configure Play App Signing using a copy of that same app signing key;

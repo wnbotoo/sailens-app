@@ -3,7 +3,7 @@
 # Bundled models: provenance and licenses
 
 > This document satisfies the model record requirements in `../DISTRIBUTION_NOTICE.md`. **It is not
-> legal advice**; have someone familiar with open-source licensing review it before release.
+> legal advice**; review the applicable terms with someone familiar with open-source licensing when changing models, distribution, or licence obligations. Publication is not evidence of independent legal clearance.
 >
 > The models' **technical contract** (shape / layout / class order / performance red lines) is in
 > Sailens Android's [`models.md`](../sailens/docs/models.md). This document only covers **what these two weights are, where
@@ -95,7 +95,7 @@ the Cityscapes non-commercial terms on that basis.
 | Code license | AGPL-3.0 (Ultralytics; as for sem) |
 | Weights license | AGPL-3.0 (as above) |
 | Training dataset | COCO (80 classes) |
-| Dataset license | Annotations are CC BY 4.0; images carry their own source terms. ⚠️ **Review before release** |
+| Dataset license | Annotations are CC BY 4.0; images carry their own source terms. Review applicable source-image terms when assessing distribution |
 | Redistribution | Permitted, under AGPL-3.0 |
 | Commercial use | Looser than sem (COCO has no non-commercial clause), but **still bound by the AGPL weights** |
 | Export format | Ultralytics LiteRT export (`format=litert`: litert-torch + ai-edge-quantizer), `w8a32` (INT8 weights, FP32 activations), NCHW. Chosen over the legacy onnx2tf float16 NHWC export, as for sem |
@@ -116,7 +116,7 @@ The checks the "Required steps" below ask for, as they came out for these two fi
 | Fixed indoor camera comparison, same device | With the depth lane and debug overlays off, two steady-state windows per arm measured 21.93 decisions/s and 26.90% dropped frames. The LiteRT 2.1.5 and v0.6.6 baseline measured 20.95 decisions/s and 30.18% |
 | Recorded-frame comparison, same device | 763 matched det boxes over 813 paired frames. The 575 walking frames had identical qualifications and selected prompts. All 20 selected prompts on 238 image-quality frames matched at the same frame when replayed with the same recorded clock |
 
-## 🔴 The longest pole
+## Distribution licence constraints
 
 **sem's Cityscapes non-commercial constraint is why this distribution is non-commercial, and no
 amount of repository splitting changes that** — it travels with the **weights**, not the code

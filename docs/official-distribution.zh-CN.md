@@ -2,9 +2,9 @@
 
 # Sailens 官方 Android 发行版定位
 
-> 状态：**Android 产品 identity 与 GitHub 仓库 rename 均已实施。**本仓库是一方官方
-> Sailens Android 发行版，Android 产品使用 plain `com.sailens` applicationId，仓库为
-> `wnbotoo/sailens-app`。
+本文说明以 Sailens 名义公开发行、持续维护的一方 Android 应用。已发布版本以
+[正式发版记录](https://github.com/wnbotoo/sailens-app/releases)及每个 release manifest 记录的精确
+平台提交为准。平台 `main` 可能包含尚未随官方应用发布的变更。
 
 跨仓库的权威决策见 Sailens Android：
 [`sailens/docs/distribution-model.zh-CN.md`](../sailens/docs/distribution-model.zh-CN.md)。
@@ -16,9 +16,7 @@
 Sailens Android（`wnbotoo/sailens-android`）实现可复用 capability；本仓库负责选择、配置、
 打包、验证并把这些 capability 作为面向最终用户的产品发布。
 
-未来应用商店里的产品名就是：
-
-> **Sailens**
+产品名为 **Sailens**，是免费、永久非商业的开源公益项目。Guidance 尝试在步行时提供额外环境提示，仍具有实验性，可能漏检或误判，不能替代盲杖、导盲犬或定向行走训练。详见[官网](https://sailens.com/)和当前 pin 对应的[能力边界](../sailens/docs/guidance-operating-envelope.zh-CN.md)。GitHub Releases 是公开下载渠道，reference host 不是面向最终用户的发行版。
 
 本仓库不是第二个平台，也不是平台 fork，而应一直保持为薄 host。
 
@@ -34,7 +32,7 @@ Sailens Android（`wnbotoo/sailens-android`）实现可复用 capability；本�
 | 消费方式 | Gradle composite build |
 | 当前 licence | AGPL-3.0 |
 
-namespace 继续是 `com.sailens`；产品 identity 变化不需要移动 Kotlin package。
+namespace 与 applicationId 用途不同；两个仓库均保留 `com.sailens` namespace。
 
 ## 3. 本仓库负责什么
 
@@ -67,20 +65,12 @@ distribution，必须在 static configuration validation 阶段失败，而不�
 如果本仓库需要的是一般 Sailens consumer 都可复用的行为，应经过 licence review 后在 Sailens
 Android 实现，再通过 submodule bump 进入这里。不要让官方 App 长出一份平行平台代码。
 
-## 5. YOLO 降级为 provenance，不再是产品 branding
+## 5. 模型来源与产品命名
 
-这个发行版最初围绕打包的 YOLO 模型定义，因此旧仓库/产品 identity 曾经包含 “YOLO”。
-Android 产品 branding 与 GitHub 仓库 rename 现在都已经完成。
-
-新定位下，model architecture 是 implementation/provenance detail，而不是产品 identity：
-
-- 用户看到的是 **Sailens**，不是 “YOLO Edition”；
-- YOLO/Ultralytics 名称继续存在于 model provenance、attribution、compatibility 与 licence 记录；
-- model/distribution 义务记录在 `DISTRIBUTION_NOTICE.md` 与
-  `docs/model-provenance.zh-CN.md`；
-- “YOLO” 从产品名消失，不会消除打包模型带来的任何义务。
-
-这样未来官方 model bundle 更换时，不需要连产品一起改名。
+产品名称不依赖当前打包的模型家族。用户看到的是 **Sailens**；YOLO 与 Ultralytics
+仅在模型来源、归属声明、兼容性及许可记录等相关场合使用。打包模型与数据集的许可义务仍然有效，
+见 [`DISTRIBUTION_NOTICE.zh-CN.md`](../DISTRIBUTION_NOTICE.zh-CN.md)
+及[模型来源](model-provenance.zh-CN.md)。更换模型不需要更改产品名。
 
 ## 6. Source dependency 与版本边界
 
@@ -118,7 +108,7 @@ Sailens v1.x.y
 
 Sailens Android 继续是 Apache-2.0、零权重。
 
-官方发行版当前继续是 AGPL-3.0，因为它打包的模型及相关许可选择如此。产品改名不会削弱或移除
+官方发行版当前继续是 AGPL-3.0，因为它打包的模型及相关许可选择如此。产品名称不影响
 这些义务；当前 model provenance 文档仍是 release-critical material。
 
 如果未来官方 model bundle 改变，可以在适当法律审查下单独重新评估 distribution licence。
@@ -136,5 +126,4 @@ source:        https://github.com/wnbotoo/sailens-app
 ```
 
 Sailens Android reference host 使用 `com.sailens.reference`，所以两个应用可以并存安装。
-这次产品定位 migration 不改变平台 architecture、package 名、composite-build 机制或 capability
-model。
+应用 identity 独立于平台架构、package 名、composite build 机制及 capability model。

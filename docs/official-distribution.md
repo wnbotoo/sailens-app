@@ -2,9 +2,10 @@
 
 # Official Sailens Android distribution positioning
 
-> Status: **Android product identity and GitHub repository rename implemented.** This is the
-> first-party Sailens Android distribution. Its Android identity is the plain `com.sailens`
-> application ID, and the repository is `wnbotoo/sailens-app`.
+This document describes the maintained, first-party Android application distributed as Sailens.
+For released builds, consult the [official releases](https://github.com/wnbotoo/sailens-app/releases)
+and the exact platform commit recorded in each release manifest. Platform `main` may contain
+changes not yet distributed in the app.
 
 The authoritative cross-repository decision is in Sailens Android:
 [`sailens/docs/distribution-model.md`](../sailens/docs/distribution-model.md).
@@ -16,9 +17,7 @@ This repository is the **official first-party Sailens Android distribution**.
 Sailens Android (`wnbotoo/sailens-android`) implements reusable capabilities. This repository
 selects, configures, packages, validates and releases those capabilities as the end-user product.
 
-The intended app-store product name is simply:
-
-> **Sailens**
+The product name is **Sailens**. It is a free, permanently non-commercial open-source project maintained for public benefit. Guidance supplies additional environmental cues while walking; it is experimental, may miss or misidentify objects, and does not replace a white cane, guide dog, or orientation and mobility training. See the [official website](https://sailens.com/) and the pinned [operating envelope](../sailens/docs/guidance-operating-envelope.md). GitHub Releases are the public download channel; the reference host is not the end-user app.
 
 This is not a second platform and not a fork of the platform. It should remain a thin host.
 
@@ -34,7 +33,7 @@ This is not a second platform and not a fork of the platform. It should remain a
 | Distribution mechanism | Gradle composite build |
 | Current licence | AGPL-3.0 |
 
-The namespace remains `com.sailens`; the product rename does not justify moving Kotlin packages.
+Namespace and application ID serve different purposes; both repositories retain the `com.sailens` namespace.
 
 ## 3. What this repository owns
 
@@ -68,22 +67,13 @@ If this repository needs generally useful behaviour, implement it in Sailens And
 here with a submodule bump after licence review. Do not let the official app grow a parallel copy of
 the platform.
 
-## 5. YOLO becomes provenance, not product branding
+## 5. Model provenance, not product branding
 
-This distribution was originally defined around its bundled YOLO models, which is why the old
-repository/product identity exposed "YOLO". The Android product branding and GitHub repository
-rename have now both been completed.
-
-Model architecture is an implementation/provenance detail rather than the product identity:
-
-- users see **Sailens**, not "YOLO Edition";
-- YOLO/Ultralytics names remain in model provenance, attribution, compatibility and licence records;
-- model/distribution obligations are recorded in `DISTRIBUTION_NOTICE.md` and
-  `docs/model-provenance.md`;
-- bundled model obligations remain in force even though "YOLO" leaves the product name.
-
-This matters because the official model bundle can change in the future without forcing a product
-rename.
+The product name is independent of the current bundled model family. Users see **Sailens**;
+YOLO and Ultralytics are named where relevant to model provenance, attribution, compatibility
+and licence records. Bundled model and dataset obligations continue to apply; see
+[`DISTRIBUTION_NOTICE.md`](../DISTRIBUTION_NOTICE.md) and [model provenance](model-provenance.md).
+A model change does not require a product rename.
 
 ## 6. Source dependency and version boundary
 
@@ -123,7 +113,7 @@ versions for this relationship.
 Sailens Android remains Apache-2.0 and zero-weights.
 
 This official distribution currently remains AGPL-3.0 because of the models and licensing choices
-it bundles. The product rename does not weaken or remove those obligations. The current model
+it bundles. The product name does not weaken or remove those obligations. The current model
 provenance documents remain release-critical.
 
 If the official model bundle changes later, the distribution licence may be re-evaluated separately
@@ -142,5 +132,4 @@ source:        https://github.com/wnbotoo/sailens-app
 ```
 
 The Sailens Android reference host uses `com.sailens.reference`, so the two applications remain
-installable side by side. The platform architecture, package names, composite-build mechanism and
-capability model are unchanged by this product-positioning migration.
+installable side by side. The application identity is independent of the platform architecture, package names, composite-build mechanism and capability model.

@@ -1,9 +1,9 @@
 [English](model-provenance.md) | **简体中文**
 
-# 本官方发行版 打包的模型：来源与许可
+# 官方发行版打包模型：来源与许可
 
-> 本文档满足 `../DISTRIBUTION_NOTICE.zh-CN.md` 要求的模型记录项。**不是法律意见**；发布前应由熟悉开源
-> 许可证的顾问复核。
+> 本文档满足 `../DISTRIBUTION_NOTICE.zh-CN.md` 要求的模型记录项。**不是法律意见**；应由熟悉开源
+> 许可证的顾问复核；每次更换模型、发行方式或许可义务发生变化时都应重新评估。公开发布本身不代表已取得独立法律审查结论。
 >
 > 模型的**技术契约**（shape / 布局 / 类别顺序 / 性能红线）见 Sailens Android 的 [`models.zh-CN.md`](../sailens/docs/models.zh-CN.md)。
 > 本文只讲**这两个权重是什么、从哪来、什么许可**。
@@ -91,7 +91,7 @@ Sailens Android 的 `.gitignore` 忽略 `app/src/main/assets/*.tflite`——它�
 | 代码 license | AGPL-3.0（Ultralytics；同 sem） |
 | 权重 license | AGPL-3.0（同上） |
 | 训练数据集 | COCO（80 类） |
-| 数据集 license | 标注为 CC BY 4.0；图像各自有其来源条款。⚠️ **发布前复核** |
+| 数据集 license | 标注为 CC BY 4.0；图像各自有其来源条款。评估分发时应复核适用的原图条款 |
 | 可否再分发 | 可，按 AGPL-3.0 |
 | 商业使用 | 比 sem 宽松（COCO 无非商用条款），但**仍受 AGPL 权重约束** |
 | 导出格式 | Ultralytics LiteRT 导出（`format=litert`：litert-torch + ai-edge-quantizer），`w8a32`（INT8 权重、FP32 激活），NCHW。不选 legacy onnx2tf float16 NHWC 导出，理由同 sem |
@@ -112,7 +112,7 @@ Sailens Android 的 `.gitignore` 忽略 `app/src/main/assets/*.tflite`——它�
 | 同一台手机固定室内机位对照 | 关闭深度车道和诊断叠层，每组两段稳态窗口。新版每秒输出 21.93 个决策，丢帧率 26.90%。LiteRT 2.1.5 和 v0.6.6 基线为 20.95 个决策和 30.18% |
 | 同一台手机录像对照 | 813 帧中配对了 763 个检测框。575 帧行走样本的资格判断与主提示一致。按同一录像时钟复核时，238 帧画质样本的 20 条主提示都在同一帧触发 |
 
-## 🔴 最长的那根杆
+## 发行许可约束
 
 **sem 的 Cityscapes 非商用约束就是本发行版非商用的原因，换仓库也改变不了**——它跟着**权重**
 走，跟代码许可无关。维护者让本发行版保持免费、非商用。**卖硬件是明确商用；商业产品会是另一个应用，使用在
