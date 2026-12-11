@@ -3,6 +3,8 @@
 Navigation assistance for blind and low-vision users: a camera-fed perception pipeline turns the
 scene ahead into speech and haptics.
 
+[Official website / 官网](https://sailens.com/) · [Downloads / 下载](https://github.com/wnbotoo/sailens-app/releases)
+
 This repository is the **official first-party Sailens Android distribution**. It is the application
 intended for end users and app-store releases under the product name **Sailens**.
 
