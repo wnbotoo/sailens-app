@@ -1,7 +1,8 @@
 # Sailens
 
-Navigation assistance for blind and low-vision users: a camera-fed perception pipeline turns the
-scene ahead into speech and haptics.
+An experimental Android app for blind and low-vision users. It attempts to provide limited audio
+and haptic cues about selected objects and visual features in part of the rear-camera view. It does
+not determine whether a route is safe or provide reliable navigation.
 
 [Official website / 官网](https://sailens.com/) · [Downloads / 下载](https://github.com/wnbotoo/sailens-app/releases)
 
@@ -21,42 +22,52 @@ distribution licence comes from the current bundled-model/licensing choices. See
 
 ## Free and non-commercial
 
-Sailens is a free, public-interest project. The maintainers maintain and release this distribution
-as a free, permanently non-commercial project. That is their commitment about how they run and
-release it; it adds no restriction to the rights granted by AGPL-3.0, and the bundled models are
-additionally subject to their own upstream and dataset terms. A commercial product, if the
-maintainers ever make one, would be a separate application with other models.
+Sailens is a free, public-interest project. The maintainers currently offer the official
+distribution free of charge and maintain it on a voluntary, non-commercial, best-effort basis.
+This describes current practice; it does not add restrictions to the rights granted by AGPL-3.0.
+The bundled models remain subject to their own upstream and dataset terms.
 See [`DISTRIBUTION_NOTICE.md`](DISTRIBUTION_NOTICE.md) ([简体中文](DISTRIBUTION_NOTICE.zh-CN.md)).
+
+## Maintenance and Support
+
+The maintainers are volunteers. Sailens is not a professional navigation, mobility, emergency, or
+safety service. No update schedule, ongoing maintenance, device compatibility, availability,
+support response, or emergency assistance is guaranteed. The project may be paused or discontinued.
 
 ## Safety
 
-The app shows this notice before guidance is started for the first time; after that it is under
-Safety in Settings.
+The app shows this notice before Guidance is started for the first time; after that it is available
+under Safety in Settings.
 
-1. Sailens is an assistive tool. It does not replace a white cane, a guide dog or orientation and
-   mobility training. Keep checking the way ahead the way you normally do.
-2. No prompt does not mean the way ahead is clear. Sailens cannot see stairs, curbs or drops, does
-   not guide you across roads, and sees nothing outside the camera's view. It may miss glass doors,
-   water and unusual objects such as sculptures; do not rely on it to rule these out.
-3. Use Sailens only while walking. It does not support running or any other way of moving. Hold the
-   phone upright at chest height, with the rear camera facing the way you are walking.
-4. When the screen turns off or the app goes to the background, the camera stops and nothing is
-   being detected.
-5. Video is processed only on the phone and is not uploaded.
+1. Sailens is experimental software, not a navigation system or safety device. It may miss hazards,
+   misidentify objects, or provide delayed, incomplete, incorrect, or no cues. Do not use it as your
+   primary or sole mobility aid, or to decide whether it is safe to walk or cross a road. Continue
+   using your established mobility aids and safety practices, including a white cane, guide dog, or
+   orientation and mobility training. Do not reduce or change their use because of Sailens.
+2. A cue is not a safety guarantee, and no cue is not evidence that the way is clear. Sailens does
+   not detect stairs, curbs, or drop-offs; it does not assess traffic or guide road crossings; and it
+   sees only part of the scene within the camera's field of view. It may also miss glass, water,
+   unusual objects, or hazards not represented in its models. Never rely on Sailens to rule out danger.
+3. Guidance is intended for walking only, but has not been validated as safe for walking. It is not
+   designed for running or other movement. Limited field recordings used a phone held upright at
+   chest height with the rear camera facing forward; other positions have not been evaluated.
+4. When the screen turns off or the app moves to the background, the camera stops and no new scene
+   analysis is performed. Do not assume Sailens is still analyzing the scene in these states.
+5. In the official Sailens distribution, Guidance camera frames are processed on this device and
+   are not sent to a Sailens-operated server.
 
 ### 安全须知（简体中文）
 
 第一次开启辅助之前，应用会显示这份须知；之后在设置的“安全须知”里随时可以再看。
 
-1. Sailens 是辅助工具，不能替代盲杖、导盲犬或定向行走训练。请继续用你熟悉的方式确认前方安全。
-2. 没有提示不等于前方能走。Sailens 看不到楼梯、路缘和落差，不能指引过马路，也看不到摄像头视野以外的东西。玻璃门、水面和雕塑这类不常见的物体可能漏检，请不要依赖它排除这些危险。
-3. 只在步行时使用，不支持跑步或其他移动方式。请把手机竖着拿在胸前，后置摄像头朝向前进方向。
-4. 熄屏或切到后台时，摄像头会停止，什么都没有在检测。
-5. 画面只在这台手机上处理，不会上传。
+1. Sailens 是实验性软件，不是导航系统或安全设备。它可能漏掉危险、误认物体，或给出延迟、不完整、错误的提示，也可能完全没有提示。不要将它作为主要或唯一的出行辅助工具，也不要依靠它判断是否可以行走或过马路。请继续使用你原本依赖的辅助工具和安全方法，包括盲杖、导盲犬、定向与行走训练。不要因为 Sailens 而减少或改变它们的使用。
+2. 任何提示都不构成安全保证；没有提示也不能证明前方安全。Sailens 不检测楼梯、路缘或落差，不评估道路交通，也不提供过马路指引；它只能处理摄像头视野内的部分画面。模型可能漏掉玻璃、水面、不常见物体，以及未被模型涵盖的危险。绝不要依靠 Sailens 排除危险。
+3. Guidance 仅面向步行场景，但尚未经过安全步行验证。它不适用于跑步或其他移动方式。有限的实地录制使用的是竖直拿在胸前、后置摄像头朝向前方的手机；其他持握方式尚未评估。
+4. 熄屏或应用进入后台时，摄像头会停止，也不会继续分析新的画面。处于这些状态时，不要认为 Sailens 仍在分析周围环境。
+5. 官方 Sailens 发行版中的 Guidance 相机画面只在本机处理，不会发送到 Sailens 运营的服务器。
 
-What Guidance was tried under, what it does not support, and what you hear and feel when it cannot
-work: the [operating envelope](https://github.com/wnbotoo/sailens-android/blob/main/docs/guidance-operating-envelope.md)
-([简体中文](https://github.com/wnbotoo/sailens-android/blob/main/docs/guidance-operating-envelope.zh-CN.md)).
+What Guidance has been tried under, what it does not do, and what may happen when it stops working:
+the [operating envelope](https://github.com/wnbotoo/sailens-android/blob/df531280664fe71148f0fa88447a44b48e07fd85/docs/guidance-operating-envelope.md) ([简体中文](https://github.com/wnbotoo/sailens-android/blob/df531280664fe71148f0fa88447a44b48e07fd85/docs/guidance-operating-envelope.zh-CN.md)).
 
 ## Identity
 
