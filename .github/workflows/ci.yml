@@ -10,9 +10,11 @@ on:
 permissions:
   contents: read
 
+# PR runs share a group so superseded PR checks can be cancelled.
+# Pushes and manual runs get unique groups: never cancel or replace main-branch verification.
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -36,7 +38,9 @@ jobs:
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           PUSH_BEFORE_SHA: ${{ github.event.before }}
           PUSH_AFTER_SHA: ${{ github.sha }}
+        shell: bash
         run: |
+          set -euo pipefail
           # Manual runs are an explicit request for the full verification suite.
           if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
             echo "Manual dispatch requested; running full CI."
@@ -89,6 +93,7 @@ jobs:
           while IFS= read -r -d '' file; do
             case "$file" in
               */*)
+                # Bash case '*' also matches '/', so docs/*.md covers Markdown at any docs depth.
                 case "$file" in
                   docs/*.md|.github/PULL_REQUEST_TEMPLATE.md) ;;
                   *)
