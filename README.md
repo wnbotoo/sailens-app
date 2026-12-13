@@ -67,7 +67,7 @@ under Safety in Settings.
 5. 官方 Sailens 发行版中的 Guidance 相机画面只在本机处理，不会发送到 Sailens 运营的服务器。
 
 What Guidance has been tried under, what it does not do, and what may happen when it stops working:
-the [operating envelope](https://github.com/wnbotoo/sailens-android/blob/73d688363d998506de44c972199280c04fba145e/docs/guidance-operating-envelope.md) ([简体中文](https://github.com/wnbotoo/sailens-android/blob/73d688363d998506de44c972199280c04fba145e/docs/guidance-operating-envelope.zh-CN.md)).
+the [operating envelope](https://github.com/wnbotoo/sailens-android/blob/df531280664fe71148f0fa88447a44b48e07fd85/docs/guidance-operating-envelope.md) ([简体中文](https://github.com/wnbotoo/sailens-android/blob/df531280664fe71148f0fa88447a44b48e07fd85/docs/guidance-operating-envelope.zh-CN.md)).
 
 ## Identity
 
