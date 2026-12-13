@@ -16,7 +16,7 @@
 Sailens Android（`wnbotoo/sailens-android`）实现可复用 capability；本仓库负责选择、配置、
 打包、验证并把这些 capability 作为面向最终用户的产品发布。
 
-产品名为 **Sailens**，是免费、永久非商业的开源公益项目。Guidance 尝试在步行时提供额外环境提示，仍具有实验性，可能漏检或误判，不能替代盲杖、导盲犬或定向行走训练。详见[官网](https://sailens.com/)和当前 pin 对应的[能力边界](../sailens/docs/guidance-operating-envelope.zh-CN.md)。GitHub Releases 是公开下载渠道，reference host 不是面向最终用户的发行版。
+产品名为 **Sailens**，目前免费提供，并以志愿、非商业、尽力而为的方式维护。Guidance 是实验性软件，尝试根据摄像头画面中的部分特征提供有限的语音和触觉提示。它不是导航系统或安全服务，不能判断路线是否安全，并可能漏掉危险或给出延迟、不完整、错误的提示。它不能替代既有出行辅助工具，也不能用于判断是否可以行走或过马路。详见[官网](https://sailens.com/)和当前 pin 对应的[能力边界](https://github.com/wnbotoo/sailens-android/blob/73d688363d998506de44c972199280c04fba145e/docs/guidance-operating-envelope.zh-CN.md)。GitHub Releases 是公开下载渠道，reference host 不是面向最终用户的发行版。
 
 本仓库不是第二个平台，也不是平台 fork，而应一直保持为薄 host。
 

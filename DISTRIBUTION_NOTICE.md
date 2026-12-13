@@ -24,19 +24,29 @@ identity, capability expectations and release material.
 
 ## Positioning: free, non-commercial, public-interest
 
-Sailens is a free, public-interest project. The maintainers maintain and release this distribution
-as a free and **permanently non-commercial** project: they offer it free of charge, they do not sell
-it, and they do not use it for any commercial purpose, including bundling it with paid hardware or
-services. This is the maintainers' commitment about how they run and release this distribution. It
-does not add any restriction to the rights granted by AGPL-3.0.
+Sailens is a free, public-interest project. The maintainers currently offer this distribution free
+of charge and maintain it on a voluntary, non-commercial, best-effort basis. This describes current
+practice and does not add any restriction to the rights granted by AGPL-3.0.
 
 The bundled models are chosen on that basis, and each is additionally subject to its applicable
 upstream and dataset terms: the YOLO models under AGPL-3.0, and a semantic model trained on
 Cityscapes, whose dataset terms do not permit commercial use.
 
-If the maintainers ever make a commercial product, it will be a separate application with its own
-product identity and with models trained on commercially usable data. It will not be released from
-this repository.
+## Experimental use, maintenance, and legal limits
+
+Sailens is experimental software, not a navigation, mobility, emergency-response, or safety service.
+It does not determine whether a route is safe. Cues may be missing, delayed, incomplete, or wrong.
+Do not use it as the primary or sole mobility aid, or to decide whether to walk or cross a road.
+Continue using established mobility aids and safety practices.
+
+The maintainers are volunteers. No update schedule, ongoing maintenance, device compatibility,
+availability, support response, or emergency assistance is promised. The project may be paused or
+discontinued.
+
+The software is provided under AGPL-3.0 and other applicable component licences. The applicable
+licence files state the warranty and liability terms. This notice is informational; it does not
+modify or supplement those licences. Nothing in this notice excludes or limits any right or
+liability that cannot lawfully be excluded or limited under applicable law.
 
 ## License boundary
 
