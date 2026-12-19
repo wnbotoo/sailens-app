@@ -6,6 +6,23 @@ not determine whether a route is safe or provide reliable navigation.
 
 [Official website / 官网](https://sailens.com/) · [Downloads / 下载](https://github.com/wnbotoo/sailens-app/releases)
 
+## On-device analysis samples / 本机分析实景样例
+
+Each image pairs the original camera view (left) with the model’s segmentation overlay (right).
+The model can miss objects. The colors do not indicate where it is safe to walk.
+
+每张图左侧是相机原图，右侧是语义分割叠加图。模型可能漏掉物体，图中颜色不能用来判断哪里可以安全通行。
+
+<p align="center">
+  <a href="docs/images/sailens-sample-03.webp"><img src="docs/images/sailens-sample-03.webp" width="32%" alt="Tree-lined path. The overlay shows the path in purple and vegetation in green."></a>
+  <a href="docs/images/sailens-sample-04.webp"><img src="docs/images/sailens-sample-04.webp" width="32%" alt="Indoor corridor. The overlay marks people at the far end in red and the floor in purple."></a>
+  <a href="docs/images/sailens-sample-05.webp"><img src="docs/images/sailens-sample-05.webp" width="32%" alt="Sidewalk with parked bicycles. The overlay marks parts of the bicycles in dark red and the sidewalk in pink."></a>
+</p>
+
+[View all samples](https://sailens.com/#samples) · [查看全部样例](https://sailens.com/zh/#samples)
+
+## About this repository
+
 This repository is the **official first-party Sailens Android distribution**. It is the application
 intended for end users and app-store releases under the product name **Sailens**.
 
